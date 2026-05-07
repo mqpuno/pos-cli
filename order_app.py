@@ -1,5 +1,6 @@
 """Simple CLI for a point-of-sales system for a restaurant."""
 import datetime
+from babel.dates import format_datetime
 MENU = {
     "Burger": 50,
     "Fries": 40,
@@ -47,7 +48,8 @@ def add_order(menu, customer_name):
 
     print(f"TOTAL: PHP{total}")
     print(f"Thank you for ordering, {customer_name}!")
-print(f"Today is {datetime.datetime.now()}")
+
+print(f"Today is {format_datetime(datetime.datetime.now(), locale='en_PH')}")
 
 name = input("What is your name? >> ").strip()
 while True:
