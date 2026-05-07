@@ -1,6 +1,8 @@
 """Simple CLI for a point-of-sales system for a restaurant."""
 import datetime
 from babel.dates import format_datetime
+from order_utils import get_int, add_order, view_all_orders
+
 MENU = {
     "Burger": 50,
     "Fries": 40,
@@ -16,38 +18,7 @@ MENU_OPTIONS = [
     "Exit",
 ]
 
-def get_int(prompt):
-    while True:
-        try:
-            value = input(prompt)
-            return int(value.strip())
-        except ValueError:
-            print("Please enter a valid integer.")
 
-
-def add_order(menu, customer_name):
-    print("Add an order below.")
-    counts = {}
-    for item in menu.keys():
-        # Create a plural form of the item name for the prompt  
-        item_lower = item.lower()
-        if item_lower.endswith('s'):
-            plural = item_lower
-        else:
-            plural = item_lower + 's'
-        qty = get_int(f"How many {plural} did the customer buy? >> ")
-        counts[item] = qty
-
-    print("Order:")
-    total = 0
-    for item_name, qty in counts.items():
-        price = menu[item_name]
-        line_total = qty * price
-        print(f"{item_name} - {qty} x PHP{price} = PHP{line_total}")
-        total += line_total
-
-    print(f"TOTAL: PHP{total}")
-    print(f"Thank you for ordering, {customer_name}!")
 
 print(f"Today is {format_datetime(datetime.datetime.now(), locale='en_PH')}")
 
@@ -64,7 +35,9 @@ while True:
         continue
     if choice == 1:
         add_order(MENU, name)
-    elif choice == 2 or choice == 3 or choice == 4 or choice == 5:
+    elif choice == 2:
+        view_all_orders()
+    elif choice == 3 or choice == 4 or choice == 5:
         # intentionally unimplemented
         print("This function hasn't been implemented yet. Stay tuned!")
     elif choice == 6:
