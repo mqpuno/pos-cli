@@ -1,5 +1,6 @@
 import csv 
 import datetime
+from babel.dates import format_datetime
 
 ORDERS_FILE = "orders.csv"
 
@@ -45,5 +46,7 @@ def view_all_orders():
         reader = csv.reader(f)
         rows = list(reader)
 
-    for row in rows[1:]:
-        print(row)
+    for timestamp, customer_name, total in rows[1:]:
+        dt = datetime.datetime.fromisoformat(timestamp)
+        formatted_dt = format_datetime(dt, locale = 'en_PH')
+        print(f"{formatted_dt} | {customer_name} | PHP {total}")
